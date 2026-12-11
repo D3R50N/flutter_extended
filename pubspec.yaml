@@ -1,6 +1,6 @@
 name: flutter_extended
 description: "A collection of Dart extensions and helper widgets designed to simplify Flutter development"
-version: 0.0.6
+version: 0.0.7
 homepage: "https://github.com/D3R50N/flutter_extended.git"
 
 environment:
@@ -16,6 +16,7 @@ dependencies:
   timeago: ^3.7.1
   url_launcher: ^6.3.2
 
+  material_ui: any
 dev_dependencies:
   flutter_lints: ^5.0.0
   flutter_test:

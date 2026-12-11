@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A widget that applies a shimmering loading effect to its [child].
 class ShimmerWidget extends StatefulWidget {

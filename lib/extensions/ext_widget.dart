@@ -1,7 +1,7 @@
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_extended/utils/color.dart';
 import 'package:flutter_extended/widgets/shimmer.dart';
 
@@ -31,16 +31,12 @@ extension ExtWidget on Widget {
     double? left,
     double? right,
   }) {
-    if (all != null) {
-      return Padding(padding: EdgeInsets.all(all), child: this);
-    }
-
     return Padding(
       padding: EdgeInsets.only(
-        top: vertical ?? top ?? 0,
-        bottom: vertical ?? bottom ?? 0,
-        left: horizontal ?? left ?? 0,
-        right: horizontal ?? right ?? 0,
+        top: top ?? vertical ?? all ?? 0,
+        bottom: bottom ?? vertical ?? all ?? 0,
+        left: left ?? horizontal ?? all ?? 0,
+        right: right ?? horizontal ?? all ?? 0,
       ),
       child: this,
     );
@@ -253,14 +249,13 @@ extension ExtWidget on Widget {
   /// If [borderRadius] is not provided, a circular radius of 8.0 is used.
   /// Example:
   /// ```dart
-  /// myWidget.clipped(); // Default radius 8.0
+  /// myWidget.clipped(); // No clip
   /// myWidget.clipped(borderRadius: BorderRadius.circular(16));
   /// ```
   Widget clipped([BorderRadius? borderRadius]) {
-    return ClipRRect(
-      borderRadius: borderRadius ?? BorderRadius.circular(8.0),
-      child: this,
-    );
+    return borderRadius == null
+        ? this
+        : ClipRRect(borderRadius: borderRadius, child: this);
   }
 
   /// Adds an onTap gesture using [InkWell] over a transparent [Material].

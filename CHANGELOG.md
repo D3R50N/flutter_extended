@@ -1,5 +1,9 @@
 # ChangeLog
 
+## 0.0.7
+
+- Changes material to material_ui dependency from Flutter 3.50
+
 ## 0.0.6
 
 - Added `FlutterExtended.debugFlag` for global debug tag prefixing.

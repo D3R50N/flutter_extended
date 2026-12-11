@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'ext_string.dart';
 
@@ -220,7 +220,7 @@ extension ExtListBool on List<bool> {
   }
 }
 
-extension ExtListWidget on List<Widget> {
+extension ExtListWidget on List<Widget?> {
   /// Wraps this widget list into a [Column].
   Widget column({
     MainAxisAlignment mainAxisAlignment = MainAxisAlignment.start,
@@ -233,7 +233,7 @@ extension ExtListWidget on List<Widget> {
       crossAxisAlignment: crossAxisAlignment,
       mainAxisSize: mainAxisSize,
       spacing: spacing,
-      children: this,
+      children: nonNulls.toList(),
     );
   }
 
@@ -249,7 +249,7 @@ extension ExtListWidget on List<Widget> {
       crossAxisAlignment: crossAxisAlignment,
       mainAxisSize: mainAxisSize,
       spacing: spacing,
-      children: this,
+      children: nonNulls.toList(),
     );
   }
 
@@ -263,7 +263,7 @@ extension ExtListWidget on List<Widget> {
       alignment: alignment,
       fit: fit,
       clipBehavior: clipBehavior,
-      children: this,
+      children: nonNulls.toList(),
     );
   }
 
@@ -271,7 +271,7 @@ extension ExtListWidget on List<Widget> {
   Widget columnSeparated(Widget separator) {
     return Column(
       children: [
-        for (var i = 0; i < length; i++) ...[if (i > 0) separator, this[i]],
+        for (var i = 0; i < length; i++) ...[if (i > 0) separator, nonNulls.toList()[i]],
       ],
     );
   }
@@ -290,7 +290,7 @@ extension ExtListWidget on List<Widget> {
       mainAxisSize: mainAxisSize,
       spacing: spacing,
       children: [
-        for (var i = 0; i < length; i++) ...[if (i > 0) separator, this[i]],
+        for (var i = 0; i < length; i++) ...[if (i > 0) separator, nonNulls.toList()[i]],
       ],
     );
   }
@@ -301,7 +301,7 @@ extension ExtListWidget on List<Widget> {
     final result = <Widget>[];
     for (var i = 0; i < length; i++) {
       if (i > 0) result.add(separator);
-      result.add(this[i]);
+      result.add(nonNulls.toList()[i]);
     }
     return result;
   }

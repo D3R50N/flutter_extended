@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 extension ExtInputDecoration on InputDecoration {
   /// Returns a new [InputDecoration] created by merging `this`

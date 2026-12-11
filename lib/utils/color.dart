@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A utility class to create a [Color] from a hex string.
 class ColorHex extends Color {
